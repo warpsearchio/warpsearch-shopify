@@ -1,0 +1,19 @@
+{
+  "name": "warpsearch-shopify",
+  "version": "0.1.0",
+  "private": true,
+  "description": "WarpSearch for Shopify: fast as-you-type product search with filters and facets, as a theme app extension backed by the managed WarpSearch service.",
+  "keywords": ["shopify", "shopify-app", "theme-app-extension", "product-search", "site-search", "ecommerce-search", "instant-search", "faceted-search", "warpsearch"],
+  "homepage": "https://warpsearch.io/docs/integration-shopify",
+  "repository": { "type": "git", "url": "git+https://github.com/warpsearchio/warpsearch-shopify.git" },
+  "bugs": { "url": "https://github.com/warpsearchio/warpsearch-shopify/issues", "email": "hello@warpsearch.io" },
+  "author": "WarpSearch <hello@warpsearch.io> (https://warpsearch.io)",
+  "license": "MIT",
+  "scripts": {
+    "deploy": "shopify app deploy",
+    "dev": "shopify app dev"
+  },
+  "devDependencies": {
+    "@shopify/cli": "^5.0.0"
+  }
+}

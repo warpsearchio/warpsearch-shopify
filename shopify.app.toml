@@ -1,0 +1,33 @@
+# WarpSearch Shopify app configuration. The backend is WarpSearch's managed service at
+# connect.warpsearch.io; this file and the theme extension are deployed with the Shopify CLI.
+# Bind a checkout to the registered app with `shopify app config link` (fills in client_id).
+name = "WarpSearch"
+client_id = "REPLACE_WITH_CLIENT_ID"
+application_url = "https://connect.warpsearch.io/shopify"
+embedded = false
+
+[access_scopes]
+# read_products: catalog sync. read_inventory: inventory_levels/update webhook and stock lookup.
+scopes = "read_products,read_inventory,write_app_proxy"
+use_legacy_install_flow = true
+
+[auth]
+redirect_urls = ["https://connect.warpsearch.io/shopify/auth/callback"]
+
+[webhooks]
+api_version = "2026-10"
+
+  [[webhooks.subscriptions]]
+  topics = ["products/create", "products/update", "products/delete", "inventory_levels/update", "bulk_operations/finish", "app/uninstalled"]
+  uri = "https://connect.warpsearch.io/shopify/webhooks"
+
+  [[webhooks.subscriptions]]
+  compliance_topics = ["customers/data_request", "customers/redact", "shop/redact"]
+  uri = "https://connect.warpsearch.io/shopify/webhooks"
+
+[app_proxy]
+# Storefront: https://{shop}/apps/warpsearch/search?q=... is signed by Shopify and forwarded to
+# https://connect.warpsearch.io/shopify/proxy/search
+url = "https://connect.warpsearch.io/shopify/proxy"
+subpath = "warpsearch"
+prefix = "apps"

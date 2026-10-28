@@ -1,0 +1,38 @@
+{% comment %}
+  WarpSearch search block. Calls the app proxy (/apps/warpsearch/search), which Shopify signs and forwards to
+  connect.warpsearch.io; the service pins the shop filter. No WarpSearch key ever reaches the browser.
+{% endcomment %}
+{{ 'warpsearch-search.css' | asset_url | stylesheet_tag }}
+<div class="wsx" data-wsx
+     data-endpoint="{{ routes.root_url | append: 'apps/warpsearch/search' | replace: '//', '/' }}"
+     data-size="{{ block.settings.results_per_page }}"
+     data-currency="{{ cart.currency.iso_code }}"
+     data-placeholder="{{ block.settings.placeholder | escape }}"
+     data-no-results="{{ 'warpsearch.no_results' | t | escape }}"
+     data-results="{{ 'warpsearch.results' | t | escape }}">
+  <input class="wsx__input" type="search" autocomplete="off" aria-label="{{ block.settings.placeholder | escape }}"
+         placeholder="{{ block.settings.placeholder | escape }}" value="{{ search.terms | escape }}">
+  <div class="wsx__status" role="status" aria-live="polite"></div>
+  <select class="wsx__sort" aria-label="{{ 'warpsearch.sort.label' | t | escape }}">
+    <option value="relevance">{{ 'warpsearch.sort.relevance' | t }}</option>
+    <option value="price_asc">{{ 'warpsearch.sort.price_asc' | t }}</option>
+    <option value="price_desc">{{ 'warpsearch.sort.price_desc' | t }}</option>
+    <option value="newest">{{ 'warpsearch.sort.newest' | t }}</option>
+    <option value="title">{{ 'warpsearch.sort.title' | t }}</option>
+  </select>
+  <div class="wsx__facets"></div>
+  <ul class="wsx__results"></ul>
+  <button type="button" class="wsx__more" hidden>{{ 'warpsearch.load_more' | t }}</button>
+</div>
+<script src="{{ 'warpsearch-search.js' | asset_url }}" defer></script>
+
+{% schema %}
+{
+  "name": "WarpSearch",
+  "target": "section",
+  "settings": [
+    { "type": "text", "id": "placeholder", "label": "Placeholder", "default": "Search products" },
+    { "type": "range", "id": "results_per_page", "label": "Results per page", "min": 6, "max": 50, "step": 2, "default": 20 }
+  ]
+}
+{% endschema %}

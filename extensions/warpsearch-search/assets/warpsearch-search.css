@@ -1,0 +1,7 @@
+.wsx__input { width: 100%; padding: .6rem .8rem; font: inherit; }
+.wsx__results { list-style: none; margin: 1rem 0; padding: 0; display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); }
+.wsx__item a { text-decoration: none; color: inherit; display: block; }
+.wsx__item img { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; }
+.wsx__facets { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .5rem; }
+.wsx__facet { font-size: .85em; }
+.wsx__oos { opacity: .6; }

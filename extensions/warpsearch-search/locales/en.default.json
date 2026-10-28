@@ -1,0 +1,15 @@
+{
+  "warpsearch": {
+    "no_results": "No products found",
+    "results": "results",
+    "load_more": "Load more",
+    "sort": {
+      "label": "Sort products",
+      "relevance": "Relevance",
+      "price_asc": "Price: low to high",
+      "price_desc": "Price: high to low",
+      "newest": "Newest",
+      "title": "Title"
+    }
+  }
+}

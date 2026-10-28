@@ -1,0 +1,6 @@
+api_version = "2026-10"
+
+[[extensions]]
+name = "WarpSearch"
+handle = "warpsearch-search"
+type = "theme"
