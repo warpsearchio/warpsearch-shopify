@@ -2,7 +2,7 @@
 # connect.warpsearch.io; this file and the theme extension are deployed with the Shopify CLI.
 # Bind a checkout to the registered app with `shopify app config link` (fills in client_id).
 name = "WarpSearch"
-client_id = "REPLACE_WITH_CLIENT_ID"
+client_id = "87d4aed31e0d926295a2618c741338d8"
 application_url = "https://connect.warpsearch.io/shopify"
 embedded = false
 
