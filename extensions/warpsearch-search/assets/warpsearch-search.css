@@ -5,3 +5,5 @@
 .wsx__facets { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .5rem; }
 .wsx__facet { font-size: .85em; }
 .wsx__oos { opacity: .6; }
+.wsx__snippet { font-size: .85em; opacity: .8; margin-top: .25rem; }
+.wsx__item mark { background: rgba(255, 213, 0, .4); color: inherit; padding: 0; }

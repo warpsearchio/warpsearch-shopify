@@ -30,11 +30,14 @@ Support: [hello@warpsearch.io](mailto:hello@warpsearch.io)
 3. WarpSearch creates a dedicated collection and indexes the catalog. Progress, resync and
    disconnect are under **Console > Integrations**.
 4. In **Online Store > Themes > Customize**, add the **WarpSearch** block to the search template
-   (or any page). Set the placeholder and results per page in the block settings.
+   (or any page). Set the placeholder, results per page and "Highlight matches" (marked title
+   words and a matching description snippet, on by default) in the block settings.
 
 The storefront endpoint is `/apps/warpsearch/search`, with parameters `q`, `vendor`,
 `product_type`, `tag`, `collection` (repeatable), `min_price`, `max_price`, `available=1`,
-`sort` (`relevance`, `price_asc`, `price_desc`, `newest`, `title`), `from` and `size`.
+`sort` (`relevance`, `price_asc`, `price_desc`, `newest`, `title`), `from`, `size` and
+`highlight=0` (no highlighting). Each product carries `highlight: { title, snippet }`: raw text with
+`<mark>` tags, which the widget renders as text nodes and its own `mark` elements, never as HTML.
 
 Permissions: `read_products` (catalog sync), `read_inventory` (stock updates) and
 `write_app_proxy` (storefront search). Uninstalling the app removes the store's indexed products
