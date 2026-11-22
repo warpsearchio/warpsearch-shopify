@@ -1,9 +1,29 @@
 // Storefront search widget. Plain JS, no dependencies, all dynamic text set via textContent (no HTML injection).
 (function () {
+  var PRE = '<mark>', POST = '</mark>';
+  // Appends a highlight fragment (raw source text plus <mark>/</mark>) to el as text nodes and our own mark
+  // elements. Outside a mark only <mark> opens one, inside only </mark> closes it; any other tag is plain text.
+  function appendMarked(el, fragment) {
+    var doc = el.ownerDocument, s = String(fragment == null ? '' : fragment), i = 0, inside = false;
+    while (i <= s.length) {
+      var tag = inside ? POST : PRE, j = s.indexOf(tag, i), piece = s.slice(i, j < 0 ? s.length : j);
+      if (piece) {
+        if (inside) { var m = doc.createElement('mark'); m.textContent = piece; el.appendChild(m); }
+        else el.appendChild(doc.createTextNode(piece));
+      }
+      if (j < 0) break;
+      inside = !inside; i = j + tag.length;
+    }
+    return el;
+  }
+  if (typeof module !== 'undefined' && module.exports) module.exports = { appendMarked: appendMarked };
+  if (typeof document === 'undefined') return;
+
   function init(root) {
     if (root.dataset.initialized) return;
     root.dataset.initialized = 'true';
     var endpoint = root.dataset.endpoint, size = root.dataset.size || '20', currency = root.dataset.currency || '';
+    var highlight = root.dataset.highlight !== 'false';
     var input = root.querySelector('.wsx__input'), list = root.querySelector('.wsx__results');
     var status = root.querySelector('.wsx__status'), facetsEl = root.querySelector('.wsx__facets');
     var sort = root.querySelector('.wsx__sort'), more = root.querySelector('.wsx__more'), offset = 0;
@@ -13,6 +33,7 @@
 
     function params() {
       var p = new URLSearchParams({ q: input.value.trim(), size: size, from: String(offset), sort: sort ? sort.value : 'relevance' });
+      if (!highlight) p.set('highlight', '0');
       Object.keys(selected).forEach(function (k) { selected[k].forEach(function (v) { p.append(k, v); }); });
       return p;
     }
@@ -32,7 +53,11 @@
         var li = document.createElement('li'); li.className = 'wsx__item' + (p.available ? '' : ' wsx__oos');
         var a = document.createElement('a'); a.href = safeUrl(p.url || '#');
         if (p.image) { var img = document.createElement('img'); img.src = safeUrl(p.image); img.alt = ''; img.loading = 'lazy'; a.appendChild(img); }
-        var t = document.createElement('div'); t.textContent = p.title || ''; a.appendChild(t);
+        var hl = (highlight && p.highlight) || {};
+        var t = document.createElement('div'); t.className = 'wsx__title';
+        if (hl.title) appendMarked(t, hl.title); else t.textContent = p.title || '';
+        a.appendChild(t);
+        if (hl.snippet) { var sn = document.createElement('div'); sn.className = 'wsx__snippet'; a.appendChild(appendMarked(sn, hl.snippet)); }
         var pr = document.createElement('div');
         pr.textContent = p.priceMin === p.priceMax ? money(p.priceMin) : money(p.priceMin) + ' - ' + money(p.priceMax);
         a.appendChild(pr); li.appendChild(a); list.appendChild(li);
