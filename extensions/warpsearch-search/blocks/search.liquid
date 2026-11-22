@@ -6,6 +6,7 @@
 <div class="wsx" data-wsx
      data-endpoint="{{ routes.root_url | append: 'apps/warpsearch/search' | replace: '//', '/' }}"
      data-size="{{ block.settings.results_per_page }}"
+     data-highlight="{{ block.settings.highlight }}"
      data-currency="{{ cart.currency.iso_code }}"
      data-placeholder="{{ block.settings.placeholder | escape }}"
      data-no-results="{{ 'warpsearch.no_results' | t | escape }}"
@@ -32,7 +33,8 @@
   "target": "section",
   "settings": [
     { "type": "text", "id": "placeholder", "label": "Placeholder", "default": "Search products" },
-    { "type": "range", "id": "results_per_page", "label": "Results per page", "min": 6, "max": 50, "step": 2, "default": 20 }
+    { "type": "range", "id": "results_per_page", "label": "Results per page", "min": 6, "max": 50, "step": 2, "default": 20 },
+    { "type": "checkbox", "id": "highlight", "label": "Highlight matches", "info": "Mark the matched words in result titles and show a matching snippet of the description.", "default": true }
   ]
 }
 {% endschema %}
